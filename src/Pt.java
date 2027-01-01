@@ -1,0 +1,111 @@
+package com.kyozx.portalhome;
+
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
+/** Brazilian Portuguese, looked up by the English words; a missing one stays in English. */
+final class Pt {
+  private static final Map<String, String> WORDS = new HashMap<>();
+  static boolean on() { return Locale.getDefault().getLanguage().equals("pt"); }
+  static String of(String en) { return on() ? WORDS.getOrDefault(en, en) : en; }
+  static String[] all(String... en) { String[] o = new String[en.length]; for (int i = 0; i < en.length; i++) o[i] = of(en[i]); return o; }
+  static {
+    WORDS.put("This system has no such settings screen", "Este sistema não tem essa tela de ajustes");
+    WORDS.put("Battery low, ", "Bateria fraca, ");
+    WORDS.put("Plug in to keep playing", "Ligue o carregador para continuar");
+    WORDS.put("Fully charged", "Bateria carregada");
+    WORDS.put("You can unplug now", "Já pode tirar o carregador");
+    WORDS.put("Type with the controller", "Digite pelo controle");
+    WORDS.put("Press △, then Controller keyboard", "Aperte △ e escolha Teclado no controle");
+    WORDS.put("Could not open the picture picker", "Não consegui abrir a galeria");
+    WORDS.put("Could not read this picture", "Não consegui ler esta imagem");
+    WORDS.put("Could not open ", "Não consegui abrir ");
+    WORDS.put("Could not open the app's page", "Não consegui abrir a página do app");
+    WORDS.put("Press any button to start", "Aperte qualquer botão para começar");
+    WORDS.put("Games", "Jogos");
+    WORDS.put("Media", "Mídia");
+    WORDS.put("Quick controls", "Controles rápidos");
+    WORDS.put("Settings", "Configurações");
+    WORDS.put("Change the picture", "Trocar a foto");
+    WORDS.put("Turn screen off", "Apagar a tela");
+    WORDS.put("Library", "Biblioteca");
+    WORDS.put("Open", "Abrir");
+    WORDS.put("Pin to the front", "Fixar no começo");
+    WORDS.put("Unpin", "Desafixar");
+    WORDS.put("Show in Games", "Mostrar em Jogos");
+    WORDS.put("Show in Media", "Mostrar em Mídia");
+    WORDS.put("Only in the Library", "Só na Biblioteca");
+    WORDS.put("Info, uninstall", "Informações, desinstalar");
+    WORDS.put("On device", "Do aparelho");
+    WORDS.put("Picture ", "Foto ");
+    WORDS.put("App colour", "Cor do app");
+    WORDS.put("Night mountains", "Montanhas à noite");
+    WORDS.put("Sunset", "Pôr do sol");
+    WORDS.put("Northern lights", "Aurora boreal");
+    WORDS.put("Nebula", "Nebulosa");
+    WORDS.put("Plain dark", "Escuro liso");
+    WORDS.put("Choose a background", "Escolha o fundo");
+    WORDS.put("Choose your picture", "Escolha sua foto");
+    WORDS.put("Version ", "Versão ");
+    WORDS.put("A light home screen for a Portal that runs Android. Free and open source.", "Tela inicial leve para o Portal com Android. Grátis e de código aberto.");
+    WORDS.put("Made by Kyozx", "Feito por Kyozx");
+    WORDS.put("For devices with Q-HEN by Andy Nguyen (TheOfficialFloW).", "Para aparelhos com o Q-HEN de Andy Nguyen (TheOfficialFloW).");
+    WORDS.put("No ads, nothing collected, online only to check for updates.", "Sem anúncios e sem coleta. Só usa a internet para ver atualizações.");
+    WORDS.put("A personal project, not affiliated with Sony.", "Projeto pessoal, sem ligação com a Sony.");
+    WORDS.put("Check once a day: ", "Verificar todo dia: ");
+    WORDS.put("On", "Ligado");
+    WORDS.put("Off", "Desligado");
+    WORDS.put("New: ", "Nova: ");
+    WORDS.put("Every app on the Portal. Choose here which ones the home screen shows.", "Todos os apps do Portal. Escolha aqui quais aparecem na tela inicial.");
+    WORDS.put("‹  Library", "‹  Biblioteca");
+    WORDS.put(" apps. Hold an app or press Options to choose where it shows. A house: on the home screen.", " apps. Segure um app ou aperte Options para escolher onde ele aparece. Casinha: está na tela inicial.");
+    WORDS.put("Send", "Enviar");
+    WORDS.put("Search", "Buscar");
+    WORDS.put("Go", "Ir");
+    WORDS.put("Next", "Próximo");
+    WORDS.put("Done", "Pronto");
+    WORDS.put("Typing: ", "Digitação: ");
+    WORDS.put("Size: ", "Tamanho: ");
+    WORDS.put("normal", "normal");
+    WORDS.put("large", "grande");
+    WORDS.put("largest", "maior");
+    WORDS.put("Key sounds: ", "Som das teclas: ");
+    WORDS.put("Vibration: ", "Vibração: ");
+    WORDS.put("Tilt: ", "Inclinação: ");
+    WORDS.put("left/right swapped", "esquerda e direita trocadas");
+    WORDS.put("up/down swapped", "cima e baixo trocados");
+    WORDS.put("both swapped", "tudo trocado");
+    WORDS.put("Use another keyboard", "Usar outro teclado");
+    WORDS.put("Close the keyboard", "Fechar o teclado");
+    WORDS.put("on", "ligado");
+    WORDS.put("off", "desligado");
+    WORDS.put("Volume", "Volume");
+    WORDS.put("Brightness", "Brilho");
+    WORDS.put("Bluetooth", "Bluetooth");
+    WORDS.put("Button sounds", "Som dos botões");
+    WORDS.put("Background", "Fundo");
+    WORDS.put("Updates & about", "Atualizações e sobre");
+    WORDS.put("Controller keyboard", "Teclado no controle");
+    WORDS.put("Controller light", "Luz do controle");
+    WORDS.put("Controller rumble", "Vibração do controle");
+    WORDS.put("Press to allow", "Aperte para permitir");
+    WORDS.put("Connected", "Conectado");
+    WORDS.put("Not connected", "Desconectado");
+    WORDS.put("In use", "Em uso");
+    WORDS.put("Press to choose", "Aperte para escolher");
+    WORDS.put("Press to turn on", "Aperte para ligar");
+    WORDS.put("Swipe down from the top for the light tile", "Puxe o topo da tela para achar o botão da luz");
+    WORDS.put("Turn on \"Portal Keyboard\", then go back", "Ligue o \"Teclado do Portal\" e volte");
+    WORDS.put("Only used to turn the screen off from the home screen.", "Serve só para apagar a tela pela tela inicial.");
+    WORDS.put("Check for updates", "Verificar atualizações");
+    WORDS.put("Update to ", "Atualizar para ");
+    WORDS.put("Checking…", "Verificando…");
+    WORDS.put("Downloading…", "Baixando…");
+    WORDS.put("Could not connect, press to try again", "Sem conexão, aperte para tentar de novo");
+    WORDS.put("You have the latest version", "Você já tem a versão mais nova");
+    WORDS.put("Signed with another key, cannot update", "Assinatura diferente, não dá para atualizar por aqui");
+    WORDS.put("Not installed, press to try again", "Não instalou, aperte para tentar de novo");
+    WORDS.put("EEEE  ·  d MMMM", "EEEE  ·  d 'de' MMMM");
+  }
+}

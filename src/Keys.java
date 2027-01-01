@@ -242,7 +242,7 @@ public final class Keys extends InputMethodService {
   }
 
   private String[] lines() {
-    return new String[] {say("Ngôn ngữ gõ: ", "Typing: ") + (telex ? "Tiếng Việt (Telex)" : "English"),
+    return new String[] {say("Ngôn ngữ gõ: ", "Typing: ") + (telex ? "Tiếng Việt (Telex)" : Pt.on() ? "Padrão" : "English"),
         say("Cỡ bàn phím: ", "Size: ") + (size == 0 ? say("thường", "normal") : size == 1 ? say("to", "large") : say("rất to", "largest")), say("Tiếng phím: ", "Key sounds: ") + on(feel.sound), say("Rung nhẹ: ", "Vibration: ") + on(feel.touch),
         say("Chiều nghiêng: ", "Tilt: ") + (flip == 0 ? say("thường", "normal") : flip == 1 ? say("đảo ngang", "left/right swapped") : flip == 2 ? say("đảo dọc", "up/down swapped") : say("đảo cả hai", "both swapped")),
         say("Dùng bàn phím khác", "Use another keyboard"), say("Đóng bàn phím", "Close the keyboard")};
@@ -261,7 +261,7 @@ public final class Keys extends InputMethodService {
     board.invalidate();
   }
   private static String on(boolean b) { return b ? say("bật", "on") : say("tắt", "off"); }
-  private static String say(String vi, String en) { return "vi".equals(Locale.getDefault().getLanguage()) ? vi : en; }
+  private static String say(String vi, String en) { return "vi".equals(Locale.getDefault().getLanguage()) ? vi : Pt.of(en); }
 
   // ---- the controller
 
@@ -375,7 +375,7 @@ public final class Keys extends InputMethodService {
       fill(c, 0, 0, W, 61, 0xFF202127);
       fill(c, 0, 325, W, H, 0xFF26272D);
       fill(c, 233, 325, 579, 380, 0xFF33343B);
-      text(c, telex && !plain ? "Tiếng Việt" : "English", W - 20, 40, 22, light, 0x80FFFFFF, Paint.Align.RIGHT);
+      text(c, telex && !plain ? "Tiếng Việt" : Pt.on() ? "Padrão" : "English", W - 20, 40, 22, light, 0x80FFFFFF, Paint.Align.RIGHT);
       p.setColor(0xFF14151A); p.setStrokeWidth(1.5f); c.drawLine(0, 380, W, 380, p);
       for (int y = 0; y < rows.size(); y++) for (int x = 0; x < rows.get(y).size(); x++) {
         Key k = rows.get(y).get(x); boolean on = y == row && x == col && !menu;

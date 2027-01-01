@@ -21,7 +21,7 @@ Màn hình chính gọn nhẹ cho PlayStation Portal chạy Android. Làm riêng
 - **Ảnh đại diện** ở góc trên: chọn một con mèo hoặc ảnh của bạn.
 - **Báo pin** khi còn 20% và khi sạc đầy, lúc bạn đang ở màn chính.
 - **Cập nhật ngay trong app**: có bản mới thì hiện chấm đỏ. Vào Điều khiển nhanh > Cập nhật, thông tin > Cập nhật. Bạn bấm thì app mới tải, và Android sẽ hỏi trước khi cài.
-- **Tiếng Việt và tiếng Anh**, theo ngôn ngữ của máy.
+- **Tiếng Việt, tiếng Anh và tiếng Bồ Đào Nha (Brazil)**, theo ngôn ngữ của máy.
 
 App chỉ khoảng 130 KB, không cần đăng nhập, không quảng cáo, không thu thập dữ liệu. App chỉ lên mạng để hỏi GitHub có bản mới không, nhiều nhất một lần mỗi ngày và chỉ khi đang mở màn chính. Bạn có thể tắt ở mục **Cập nhật, thông tin**. Chữ bạn gõ không gửi đi đâu, riêng nút mic mở bàn phím giọng nói của Google.
 

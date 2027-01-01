@@ -21,7 +21,7 @@ A light home screen for a PlayStation Portal that runs Android. It is made for t
 - **Your picture** in the corner: choose one of the cats or your own.
 - **Battery notices** at 20% and when fully charged, while you are on the home screen.
 - **Updates inside the app**: a red dot shows when a new version is out. Quick controls > Updates & about > Update. Nothing is downloaded before you press it, and Android asks before it installs.
-- **English and Vietnamese**, following the language of the device.
+- **English, Vietnamese and Brazilian Portuguese**, following the language of the device.
 
 It is about 130 KB, asks for no account, has no ads and collects nothing. It goes online only to ask GitHub for a newer version, once a day at most and only while the home screen is open. You can turn that off in **Updates & about**. What you type is never sent anywhere; the microphone key opens Google's own voice keyboard.
 

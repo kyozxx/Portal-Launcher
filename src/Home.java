@@ -21,11 +21,11 @@ public class Home extends Activity {
   static final class App { ComponentName cn; UserHandle user; String name; Bitmap tile, back; long used, pin; int place; }
   static final int HIDDEN = -1, GAMES = 0, MEDIA = 1;
 
-  /** Vietnamese on a Portal set to Vietnamese, English on any other. */
+  /** Vietnamese on a Portal set to Vietnamese, Portuguese on one set to Portuguese (see Pt), English on any other. */
   static boolean vi() { return Locale.getDefault().getLanguage().equals("vi"); }
   /** Sony's own firmware has no Settings app: say so rather than do nothing. */
   static void missing(Context c) { Toast.makeText(c, say("Máy này không có mục cài đặt đó", "This system has no such settings screen"), Toast.LENGTH_SHORT).show(); }
-  static String say(String vi, String en) { return vi() ? vi : en; }
+  static String say(String vi, String en) { return vi() ? vi : Pt.of(en); }
 
   private final List<App> apps = new ArrayList<>();
   private final Handler ui = new Handler(Looper.getMainLooper());
@@ -523,7 +523,7 @@ public class Home extends Activity {
       if (i == faces.length) return say("Trong máy", "On device");
       if (choosing != WALL) return say("Ảnh ", "Picture ") + (i + 1);
       return (vi() ? new String[] {"Theo app", "Núi đêm", "Hoàng hôn", "Cực quang", "Tinh vân", "Tối giản"}
-          : new String[] {"App colour", "Night mountains", "Sunset", "Northern lights", "Nebula", "Plain dark"})[i];
+          : Pt.all("App colour", "Night mountains", "Sunset", "Northern lights", "Nebula", "Plain dark"))[i];
     }
     private void drawFaces(Canvas c) {
       boolean wall = choosing == WALL;
@@ -553,8 +553,8 @@ public class Home extends Activity {
       text(c, say("Phiên bản ", "Version ") + version(), 1390, y, 27, Typeface.DEFAULT, 0xB3FFFFFF, Paint.Align.RIGHT);
       String[] l = vi() ? new String[] {"Màn hình chính nhẹ cho Portal chạy Android, miễn phí, mã nguồn mở.", "Người làm: Kyozx", "Dành cho máy đã cài Q-HEN của Andy Nguyen (TheOfficialFloW).",
               "Không quảng cáo, không lấy dữ liệu, chỉ lên mạng xem bản mới.", "Dự án cá nhân, không liên quan tới Sony."}
-          : new String[] {"A light home screen for a Portal that runs Android. Free and open source.", "Made by Kyozx", "For devices with Q-HEN by Andy Nguyen (TheOfficialFloW).",
-              "No ads, nothing collected, online only to check for updates.", "A personal project, not affiliated with Sony."};
+          : Pt.all("A light home screen for a Portal that runs Android. Free and open source.", "Made by Kyozx", "For devices with Q-HEN by Andy Nguyen (TheOfficialFloW).",
+              "No ads, nothing collected, online only to check for updates.", "A personal project, not affiliated with Sony.");
       p.setTypeface(Typeface.DEFAULT); p.setTextSize(28);
       float wide = 860; for (String one : l) wide = Math.max(wide, p.measureText(one)); // all smaller together when one is too long for the box
       for (int i = 0; i < l.length; i++) text(c, l[i], 530, y + 76 + i * 54, 28 * 860 / wide, Typeface.DEFAULT, i == 1 ? 0xFFFFFFFF : 0xCCFFFFFF, Paint.Align.LEFT);
@@ -851,7 +851,7 @@ public class Home extends Activity {
       p.setAlpha(Math.round(255 * in));
       c.drawText(t, 960, 345 + 26 * (1 - in), p);
       p.setShader(null); p.setLetterSpacing(0.16f); p.setTypeface(medium); p.setTextSize(27);
-      String day = new java.text.SimpleDateFormat(say("EEEE  ·  d 'tháng' M", "EEEE  ·  d MMMM"), vi() ? new Locale("vi") : Locale.ENGLISH).format(new Date()).toUpperCase(Locale.ROOT);
+      String day = new java.text.SimpleDateFormat(say("EEEE  ·  d 'tháng' M", "EEEE  ·  d MMMM"), vi() ? new Locale("vi") : Pt.on() ? new Locale("pt", "BR") : Locale.ENGLISH).format(new Date()).toUpperCase(Locale.ROOT);
       float half = p.measureText(day) / 2, y = 430 + 26 * (1 - late);
       p.setColor(0xFFF1E4D0); p.setAlpha(Math.round(225 * late));
       c.drawText(day, 960, y, p);
