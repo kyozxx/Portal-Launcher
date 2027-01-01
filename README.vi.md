@@ -6,7 +6,7 @@ Màn hình chính gọn nhẹ cho PlayStation Portal chạy Android. Làm riêng
 
 ![Màn hình chính](docs/portal-home-vi.jpg)
 
-https://github.com/user-attachments/assets/ab583ded-d76b-4554-b680-49fdc44a8c6b
+https://github.com/user-attachments/assets/35bcc713-cb77-45f7-b872-f0b6706fbe08
 
 > [!IMPORTANT]
 > Launcher này dành cho Portal **đã cài Android bằng [Q-HEN của Andy Nguyen (TheOfficialFloW)](https://github.com/TheOfficialFloW/Q-HEN)**. Nó không mở khóa máy và không cài Android giúp bạn. Hãy làm theo hướng dẫn của Q-HEN trước, rồi mới cài launcher này.
