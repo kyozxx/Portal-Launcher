@@ -545,7 +545,7 @@ public class Home extends Activity {
     /** The welcome screen's picture also lies behind its own chooser. */
     private boolean lockBack() { return screen == LOCK || faces != null && (choosing == LOCKED || choosing == BADGE); }
     private final SharedPreferences badges = getSharedPreferences("locks", MODE_PRIVATE);
-    private int badge = badges.getInt("badge", 0);
+    private int badge = badges.getInt("badge", Badge.first(Home.this));
     private Bitmap ownBadge = badge == Badge.OWN ? BitmapFactory.decodeFile(badgeFile().getPath()) : null;
     private java.io.File freshBadge() { return new java.io.File(getFilesDir(), "badge.new"); }
     private void badge(int i) { badge = i; ownBadge = i == Badge.OWN ? BitmapFactory.decodeFile((freshBadge().exists() ? freshBadge() : badgeFile()).getPath()) : null; }
@@ -581,7 +581,7 @@ public class Home extends Activity {
     /** Whatever was not kept is as if never chosen. */
     private void dropTrial() {
       if (trying == 0) return;
-      trying = 0; locks.undo(); freshBadge().delete(); badge(badges.getInt("badge", 0)); shaders.clear();
+      trying = 0; locks.undo(); freshBadge().delete(); badge(badges.getInt("badge", Badge.first(Home.this))); shaders.clear();
     }
     /** One's own picture and another app's wallpaper are not ours to move. */
     private boolean canMove() { return choosing != BADGE && chosen().pick() != Walls.OWN && chosen().pick() != Walls.LIVE; }

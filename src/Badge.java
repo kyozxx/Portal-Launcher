@@ -1,16 +1,38 @@
 package com.kyozx.portalhome;
 
+import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.*;
+import android.graphics.drawable.Drawable;
 
 /** The sign on the welcome screen's round button, drawn about its middle in a circle of 57: one of these, the picture that came with the app, or the player's own. */
 final class Badge {
   static final int COUNT = 7, CLASSIC = 6, OWN = 7;
   static String name(int i) {
-    return new String[] {Home.say("Ổ khóa", "Padlock"), Home.say("Tay cầm", "Gamepad"), "Portal", Home.say("Ngôi sao", "Star"), Home.say("Phát", "Play"), Home.say("Trái tim", "Heart"), Home.say("Kiểu cũ", "Classic")}[i];
+    return new String[] {Home.say("Ổ khóa", "Padlock"), Home.say("Tay cầm", "Gamepad"), "Portal", Home.say("Ngôi sao", "Star"), Home.say("Phát", "Play"), Home.say("Trái tim", "Heart"), system == null ? Home.say("Kiểu cũ", "Classic") : "PS"}[i];
+  }
+  private static Bitmap system; // the button this system's own software carries, a white round with its sign cut out; null where there is none
+  private static boolean asked;
+  /** The button until the player picks one: the system's own sign, else the padlock. */
+  static int first(Context c) {
+    if (!asked) { asked = true; try { system = read(c); } catch (Exception e) { android.util.Log.i("Badge", "no sign of the system's own"); } } // another firmware may not have it
+    return system != null ? CLASSIC : 0;
+  }
+  private static Bitmap read(Context c) throws Exception {
+    String app = "com.playstation.qlite.qmaster";
+    Resources r = c.getPackageManager().getResourcesForApplication(app);
+    Drawable d = r.getDrawable(r.getIdentifier("iconid_ps_button", "drawable", app), null);
+    int n = 256, l = n, t = n, right = -1, bottom = -1; int[] px = new int[n * n];
+    Bitmap b = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888); d.setBounds(0, 0, n, n); d.draw(new Canvas(b)); b.getPixels(px, 0, n, 0, 0, n, n);
+    for (int i = 0; i < px.length; i++) if (px[i] >>> 24 > 40) { int x = i % n, y = i / n; l = Math.min(l, x); right = Math.max(right, x); t = Math.min(t, y); bottom = Math.max(bottom, y); }
+    int w = right - l, h = bottom - t, mid = (t + bottom) / 2;
+    if (w < 60 || Math.abs(w - h) > 4 || px[0] >>> 24 != 0 || px[mid * n + l + w / 20] >>> 24 < 200) return null; // not that round
+    return Bitmap.createBitmap(b, l, t, right - l + 1, bottom - t + 1);
   }
   /** @param old the picture that came with the app */
   static void draw(Canvas c, int i, float x, float y, Bitmap old) {
     Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG); Path t = new Path();
+    if (i == CLASSIC && system != null) { c.drawBitmap(system, null, new RectF(x - 57, y - 57, x + 57, y + 57), p); return; }
     int layer = c.saveLayer(x - 60, y - 60, x + 60, y + 60, null); // the sign is cut out of the white, so the background shows in it
     p.setColor(0xFFFFFFFF); c.drawCircle(x, y, 57, p);
     PorterDuffXfermode cut = new PorterDuffXfermode(PorterDuff.Mode.DST_OUT);

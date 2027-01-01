@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.kyozx.portalhome" android:versionCode="9" android:versionName="1.4">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.kyozx.portalhome" android:versionCode="10" android:versionName="1.4.1">
   <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
   <uses-permission android:name="android.permission.WRITE_SETTINGS"/> <!-- brightness, only once the player allows it -->
@@ -6,6 +6,7 @@
   <uses-permission android:name="android.permission.INTERNET"/> <!-- only when "Check for updates" is pressed -->
   <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
   <queries>
+    <package android:name="com.playstation.qlite.qmaster"/>
     <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
     <!-- to know which of these screens this system has -->
     <intent><action android:name="android.settings.SETTINGS"/></intent>
