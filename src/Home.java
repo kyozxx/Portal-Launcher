@@ -757,31 +757,39 @@ public class Home extends Activity {
       }
     }
 
+    private Bitmap code; // the way to the Discord for a phone's camera, read when first shown
     private void drawAbout(Canvas c) {
       p.setColor(0x99000000); c.drawRect(0, 0, 1920, tall, p);
-      r.set(460, tall / 2 - 370, 1460, tall / 2 + 370); p.setColor(0xF21F2230); c.drawRoundRect(r, 32, 32, p);
-      float y = tall / 2 - 280;
-      text(c, "Portal Launcher", 530, y, 52, light, 0xFFFFFFFF, Paint.Align.LEFT);
-      text(c, say("Phiên bản ", "Version ") + version(), 1390, y, 27, Typeface.DEFAULT, 0xB3FFFFFF, Paint.Align.RIGHT);
-      String[] l = {say("Màn hình chính nhẹ cho Portal chạy Android, miễn phí, mã nguồn mở.", "A light home screen for a Portal that runs Android. Free and open source."), say("Người làm: Kyozx", "Made by Kyozx"),
-          say("Dành cho máy đã cài Q-HEN của Andy Nguyen (TheOfficialFloW).", "For devices with Q-HEN by Andy Nguyen (TheOfficialFloW)."),
-          say("Không quảng cáo, không lấy dữ liệu, chỉ lên mạng xem bản mới.", "No ads, nothing collected, online only to check for updates."), say("Dự án cá nhân, không liên quan tới Sony.", "A personal project, not affiliated with Sony.")};
-      p.setTypeface(Typeface.DEFAULT); p.setTextSize(28);
-      float wide = 860; for (String one : l) wide = Math.max(wide, p.measureText(one)); // all smaller together when one is too long for the box
-      for (int i = 0; i < l.length; i++) text(c, l[i], 530, y + 76 + i * 54, 28 * 860 / wide, Typeface.DEFAULT, i == 1 ? 0xFFFFFFFF : 0xCCFFFFFF, Paint.Align.LEFT);
-      for (int i = 0; i < 3; i++) {
-        aboutBox(i); p.setColor(0x24FFFFFF); c.drawRoundRect(r, 18, 18, p);
-        if (i == aboutSel) ring(c, 18);
-        aboutBox(i);
-        fit(c, aboutText(i), 960, r.centerY() + 10, 29, medium, 0xFFFFFFFF, Paint.Align.CENTER, 800);
+      float top = tall / 2 - 315;
+      r.set(370, top, 1550, top + 630); p.setColor(0xF51D2030); c.drawRoundRect(r, 34, 34, p);
+      text(c, "Portal Launcher", 430, top + 92, 48, light, 0xFFFFFFFF, Paint.Align.LEFT);
+      text(c, say("Bản ", "Version ") + version(), 1060, top + 92, 25, Typeface.DEFAULT, 0x99FFFFFF, Paint.Align.RIGHT);
+      for (int i = 0; i < 4; i++) {
+        aboutBox(i); p.setColor(0x24FFFFFF); c.drawRoundRect(r, 35, 35, p);
+        if (i == aboutSel) ring(c, 35);
+        aboutBox(i); fit(c, aboutText(i), r.centerX(), r.centerY() + 9, 27, medium, 0xFFFFFFFF, Paint.Align.CENTER, r.width() - 50);
       }
+      float y = top + 420;
+      for (String one : new String[] {say("Màn hình chính nhẹ cho Portal chạy Android, miễn phí, mã nguồn mở.", "A light home screen for a Portal that runs Android. Free and open source."),
+          say("Dành cho máy đã cài Q-HEN của Andy Nguyen (TheOfficialFloW).", "For devices with Q-HEN by Andy Nguyen (TheOfficialFloW)."), say("Người làm: Kyozx", "Made by Kyozx") + ". " + say("Dự án cá nhân, không liên quan tới Sony.", "A personal project, not affiliated with Sony.")}) {
+        android.text.TextPaint q = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG); q.setTextSize(21); q.setColor(0xA6FFFFFF);
+        android.text.StaticLayout t = android.text.StaticLayout.Builder.obtain(one, 0, one.length(), q, 630).setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED).setMaxLines(2).setEllipsize(android.text.TextUtils.TruncateAt.END).build();
+        c.save(); c.translate(430, y); t.draw(c); c.restore(); y += t.getHeight() + 8;
+      }
+      if (code == null) { BitmapFactory.Options o = new BitmapFactory.Options(); o.inScaled = false; code = BitmapFactory.decodeResource(getResources(), R.drawable.discord, o); }
+      r.set(1135, top + 62, 1495, top + 422); p.setColor(0xFFFFFFFF); c.drawRoundRect(r, 26, 26, p);
+      r.inset(12, 12); p.setFilterBitmap(false); c.drawBitmap(code, null, r, p); p.setFilterBitmap(true);
+      text(c, "Q-HEN Discord", 1315, top + 478, 31, medium, 0xFFFFFFFF, Paint.Align.CENTER);
+      fit(c, say("Quét bằng điện thoại để hỏi, góp ý", "Scan with your phone for help and ideas"), 1315, top + 518, 22, Typeface.DEFAULT, 0xA6FFFFFF, Paint.Align.CENTER, 400);
     }
-    private void aboutBox(int i) { float t = tall / 2 + 60 + i * 98; r.set(530, t, 1390, t + 80); }
-    private String aboutText(int i) { return i == 0 ? updater.label : i == 2 ? PAGE.substring(8) : say("Tự kiểm tra mỗi ngày: ", "Check once a day: ") + (updater.daily() ? say("Bật", "On") : say("Tắt", "Off")); }
-    private void aboutPress(int i) { feel.play(Feel.PRESS); aboutSel = i; if (i == 0) updater.press(); else if (i == 1) updater.daily(!updater.daily()); else openPage(); changed(); }
-    private void openPage() {
-      try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(PAGE)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
-      catch (ActivityNotFoundException e) { Toast.makeText(Home.this, PAGE, Toast.LENGTH_LONG).show(); }
+    // Update and the daily look over the whole width, GitHub and Discord side by side below.
+    private void aboutBox(int i) { float t = tall / 2 - 315 + 138 + Math.min(i, 2) * 88; r.set(i == 3 ? 750 : 430, t, i == 2 ? 740 : 1060, t + 72); }
+    private String aboutText(int i) { return i == 0 ? updater.label : i == 2 ? "GitHub" : i == 3 ? "Discord" : say("Tự kiểm tra mỗi ngày: ", "Check once a day: ") + (updater.daily() ? say("Bật", "On") : say("Tắt", "Off")); }
+    private void aboutPress(int i) { feel.play(Feel.PRESS); aboutSel = i; if (i == 0) updater.press(); else if (i == 1) updater.daily(!updater.daily()); else openPage(i == 2 ? PAGE : DISCORD); changed(); }
+    private static final String DISCORD = "https://discord.gg/QpqUGymtwa";
+    private void openPage(String page) {
+      try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(page)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+      catch (ActivityNotFoundException e) { Toast.makeText(Home.this, page, Toast.LENGTH_LONG).show(); }
     }
 
     /** Home pressed: on the home screen already it opens the quick panel, as the console's button does. */
@@ -888,7 +896,7 @@ public class Home extends Activity {
     private void tap(float x, float y) {
       if (trying != 0) { if (useBox.contains(x, y)) tried(true); else if (otherBox.contains(x, y)) tried(false); else tryNext(x < 960 ? -1 : 1); return; }
       if (screen == LOCK) { unlock(); return; }
-      if (about) { for (int i = 0; i < 3; i++) { aboutBox(i); if (r.contains(x, y)) { aboutPress(i); return; } } back(); return; }
+      if (about) { for (int i = 0; i < 4; i++) { aboutBox(i); if (r.contains(x, y)) { aboutPress(i); return; } } back(); return; }
       if (faces != null) {
         for (int i = choosing == FACE ? 0 : -4; i <= lastFace(); i++) { faceBox(i); if (r.contains(x, y)) { feel.play(Feel.PRESS); face(i); return; } }
         chooserBox();
@@ -981,7 +989,7 @@ public class Home extends Activity {
         invalidate();
         return;
       }
-      if (about) { int n = dy != 0 ? Math.max(0, Math.min(2, aboutSel + dy)) : aboutSel; if (n != aboutSel) { aboutSel = n; feel.play(Feel.MOVE); changed(); } return; }
+      if (about) { int n = dy > 0 ? Math.min(aboutSel == 3 ? 3 : 2, aboutSel + 1) : dy < 0 ? Math.max(0, Math.min(1, aboutSel - 1)) : aboutSel < 2 ? aboutSel : dx > 0 ? 3 : 2; if (n != aboutSel) { aboutSel = n; feel.play(Feel.MOVE); changed(); } return; }
       if (faces != null) { int to = faceSel + dx + dy * 4, last = lastFace(); if (dy > 0 && to > last && faceSel / 4 < last / 4) to = last; int edge = canMove() ? -1 : -2; if (faceSel < 0) faceSel = dy > 0 ? faceSel + 4 : Math.max(-4, Math.min(edge, faceSel + dx)); else if (to >= 0 && to <= last) faceSel = to; else if (dy < 0 && choosing != FACE) faceSel = Math.min(edge, faceSel - 4); }
       else if (panel) { do panelSel = (int) clamp(panelSel + dy, Quick.ROWS); while (!quick.has(panelSel)); } // the first and the last are always there
       else if (menu != null && rows()[menuSel] == WHERE && dx != 0) { where(placeAt() + dx); return; }
