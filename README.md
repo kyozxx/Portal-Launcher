@@ -9,6 +9,8 @@ A light home screen for a PlayStation Portal that runs Android. It is made for t
 > [!IMPORTANT]
 > This launcher is made for a Portal that already runs Android through **[Q-HEN by Andy Nguyen (TheOfficialFloW)](https://github.com/TheOfficialFloW/Q-HEN)**. It does not unlock the Portal and does not install Android. Do that first, by following the Q-HEN guide.
 
+**Questions or ideas?** Join the [Q-HEN Discord](https://discord.gg/QpqUGymtwa).
+
 ## What it does
 
 - **One row of apps**, the last one opened comes first. Two tabs: Games and Media.
@@ -70,7 +72,7 @@ The apps in the pictures only show how the row looks. They are not included: ins
 You do not need ADB or a computer.
 
 1. On the Portal, open the [latest release](https://github.com/kyozxx/Portal-Launcher/releases/latest) and download `Portal-Launcher.apk`.
-2. Open the file and install it. Android may ask you to allow installs from your browser.
+2. Open the file and install it. Android may ask you to allow installs from your browser. If Google Play Protect has not seen this version yet, press **Scan app**, then **Install**. The same can happen when you update.
 3. Go to **Settings > Apps > Default apps > Home app** and choose **Portal Launcher**.
 
 The lock screen needs no setting: it appears by itself once Portal Launcher is the home app.
@@ -95,30 +97,19 @@ To use the old one again, press Options on the keyboard and choose **Use another
 
 ## Buttons
 
-| Button | Action |
-| :--- | :--- |
-| Cross | Open |
-| Circle | Back |
-| Triangle, or Home on the home screen | Quick controls |
-| Options, or hold an app | App menu. On the home screen: pin, hide, icon, name, force stop. In the Library: where the app shows |
-| L1 / R1 | Games / Media |
-| Up | Top bar: quick controls, settings, your picture, screen off |
+| Button | Home screen | Keyboard |
+| :--- | :--- | :--- |
+| Cross / Circle | Open / back | Type / close |
+| Triangle | Quick controls | Space |
+| Square | | Delete |
+| Options | App menu | Keyboard menu |
+| L1 / R1 | Games / Media | Move the cursor |
+| L2 / R2 | | Capitals / Send |
+| L3 / R3 | | Emoji / letters, signs, accents |
+| L3 + R3 | | Point by tilting |
+| Up | Top bar | |
 
-Touch works everywhere too.
-
-### On the keyboard
-
-| Button | Action |
-| :--- | :--- |
-| Directions or left stick | Move, hold to run |
-| Cross / Circle | Type / close |
-| Square / Triangle | Delete / space |
-| L1 / R1 | Move the cursor |
-| L2 | Capital letter, twice for all capitals |
-| R2 | Send, Search or Done |
-| L3 / R3 | Emoji (in a chat) / letters, signs, accents |
-| L3 + R3 | Point by tilting, from the middle of the keyboard |
-| Options | Language, size, sounds, vibration, tilt direction |
+Touch works everywhere too. Hold an app to open its menu.
 
 ## Good to know
 

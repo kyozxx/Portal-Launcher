@@ -9,6 +9,8 @@ Màn hình chính gọn nhẹ cho PlayStation Portal chạy Android. Làm riêng
 > [!IMPORTANT]
 > Launcher này dành cho Portal **đã cài Android bằng [Q-HEN của Andy Nguyen (TheOfficialFloW)](https://github.com/TheOfficialFloW/Q-HEN)**. Nó không mở khóa máy và không cài Android giúp bạn. Hãy làm theo hướng dẫn của Q-HEN trước, rồi mới cài launcher này.
 
+**Cần hỏi hoặc góp ý?** Vào [Discord của Q-HEN](https://discord.gg/QpqUGymtwa).
+
 ## Có gì
 
 - **Một hàng app**, app mở gần nhất đứng đầu. Hai mục: Trò chơi và Đa phương tiện.
@@ -70,7 +72,7 @@ Các app trong ảnh chỉ để minh họa, không đi kèm launcher. Bạn cà
 Không cần ADB, không cần máy tính.
 
 1. Trên Portal, mở [bản mới nhất](https://github.com/kyozxx/Portal-Launcher/releases/latest) và tải `Portal-Launcher.apk`.
-2. Mở file vừa tải và cài. Android có thể hỏi cho phép cài app từ trình duyệt, bạn đồng ý.
+2. Mở file vừa tải và cài. Android có thể hỏi cho phép cài app từ trình duyệt, bạn đồng ý. Nếu Google Play Protect chưa thấy bản này bao giờ, bấm **Quét ứng dụng** rồi **Cài đặt**. Lúc cập nhật cũng có thể gặp.
 3. Vào **Cài đặt > Ứng dụng > Ứng dụng mặc định > Ứng dụng màn hình chính**, chọn **Portal Launcher**.
 
 Màn hình khóa không cần bật gì thêm, nó tự có khi launcher là màn hình chính.
@@ -95,30 +97,19 @@ Muốn dùng bàn phím cũ, bấm Options trên bàn phím rồi chọn **Dùng
 
 ## Nút bấm
 
-| Nút | Tác dụng |
-| :--- | :--- |
-| X | Mở |
-| Tròn | Quay lại |
-| Tam giác, hoặc Home khi đang ở màn chính | Điều khiển nhanh |
-| Options, hoặc giữ vào app | Menu app. Ở màn chính: ghim, ẩn, đổi icon, đổi tên, đóng hẳn. Trong Thư viện: chọn nơi hiện |
-| L1 / R1 | Trò chơi / Đa phương tiện |
-| Lên | Thanh trên: điều khiển nhanh, cài đặt, ảnh đại diện, tắt màn hình |
+| Nút | Màn chính | Bàn phím |
+| :--- | :--- | :--- |
+| X / Tròn | Mở / quay lại | Gõ / đóng |
+| Tam giác | Điều khiển nhanh | Dấu cách |
+| Vuông | | Xóa |
+| Options | Menu app | Menu bàn phím |
+| L1 / R1 | Trò chơi / Đa phương tiện | Đưa con trỏ |
+| L2 / R2 | | Viết hoa / Gửi |
+| L3 / R3 | | Emoji / chữ, ký hiệu, chữ có dấu |
+| L3 + R3 | | Nghiêng máy để chọn phím |
+| Lên | Thanh trên | |
 
-Chạm màn hình cũng dùng được ở mọi chỗ.
-
-### Trên bàn phím
-
-| Nút | Tác dụng |
-| :--- | :--- |
-| Mũi tên hoặc cần trái | Chọn phím, giữ để chạy nhanh |
-| X / Tròn | Gõ / đóng bàn phím |
-| Vuông / Tam giác | Xóa / dấu cách |
-| L1 / R1 | Đưa con trỏ qua trái / phải |
-| L2 | Viết hoa một chữ, bấm hai lần để khóa hoa |
-| R2 | Gửi, Tìm hoặc Xong |
-| L3 / R3 | Emoji (trong ô chat) / chữ, ký hiệu, chữ có dấu |
-| L3 + R3 | Nghiêng máy để chọn phím, bắt đầu từ giữa bàn phím |
-| Options | Ngôn ngữ, cỡ, tiếng, rung, chiều nghiêng |
+Chạm màn hình cũng dùng được ở mọi chỗ. Giữ vào app để mở menu của nó.
 
 ## Cần biết
 
