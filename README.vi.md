@@ -13,17 +13,19 @@ Màn hình chính gọn nhẹ cho PlayStation Portal chạy Android. Làm riêng
 
 - **Một hàng app**, app mở gần nhất đứng đầu. Hai mục: Trò chơi và Đa phương tiện.
 - **Ghim app** để app đó luôn đứng đầu hàng.
-- **Thư viện** chứa mọi app. Bạn tự chọn app nào hiện ở màn chính.
-- **Màn chào** có giờ và ngày khi máy bật lên ở màn chính.
+- **Giờ chơi** hiện dưới tên từng app.
+- **Đổi icon và đổi tên** cho bất kỳ app nào.
+- **Thư viện** chứa mọi app. Bạn tự chọn app nào hiện ở màn chính, app không dùng thì ẩn đi.
+- **Màn hình khóa** có giờ và ngày khi máy bật lên ở màn chính. Tự chọn hình nền và nút mở khóa, hoặc dùng ảnh của bạn.
 - **Điều khiển nhanh**: âm lượng, độ sáng, Bluetooth, Wi-Fi, tiếng khi bấm, rung và đèn tay cầm, bàn phím, ảnh nền, cập nhật.
 - **Bàn phím tay cầm**: gõ chữ trong mọi app mà không cần chạm màn hình. Phím nào cũng có nút riêng, có thể nghiêng máy để chọn phím, và có ba cỡ cho ai thích chạm tay. Gõ tiếng Việt (Telex), tiếng Anh, ký hiệu, chữ có dấu và emoji.
-- **Ảnh nền**: theo màu của app, năm cảnh có sẵn, hoặc ảnh của bạn.
+- **Ảnh nền**: theo màu của app, năm cảnh có sẵn, ảnh của bạn, hoặc hình nền động của app khác. Bật **Chuyển động** thì các cảnh có sẵn cũng động.
 - **Ảnh đại diện** ở góc trên: chọn một con mèo hoặc ảnh của bạn.
 - **Báo pin** khi còn 20% và khi sạc đầy, lúc bạn đang ở màn chính.
 - **Cập nhật ngay trong app**: có bản mới thì hiện chấm đỏ. Vào Điều khiển nhanh > Cập nhật, thông tin > Cập nhật. Bạn bấm thì app mới tải, và Android sẽ hỏi trước khi cài.
-- **Tiếng Việt và tiếng Anh**, theo ngôn ngữ của máy.
+- **24 ngôn ngữ**, theo ngôn ngữ của máy, trong đó có tiếng Việt và tiếng Anh.
 
-App chỉ khoảng 130 KB, không cần đăng nhập, không quảng cáo, không thu thập dữ liệu. App chỉ lên mạng để hỏi GitHub có bản mới không, nhiều nhất một lần mỗi ngày và chỉ khi đang mở màn chính. Bạn có thể tắt ở mục **Cập nhật, thông tin**. Chữ bạn gõ không gửi đi đâu, riêng nút mic mở bàn phím giọng nói của Google.
+App chỉ khoảng 190 KB, không cần đăng nhập, không quảng cáo, không thu thập dữ liệu. App chỉ lên mạng để hỏi GitHub có bản mới không, nhiều nhất một lần mỗi ngày và chỉ khi đang mở màn chính. Bạn có thể tắt ở mục **Cập nhật, thông tin**. Chữ bạn gõ không gửi đi đâu, riêng nút mic mở bàn phím giọng nói của Google.
 
 ## Demo
 
@@ -39,17 +41,21 @@ App chỉ khoảng 130 KB, không cần đăng nhập, không quảng cáo, khô
 
 ### Màn chính
 
-| Thư viện | Màn chào |
+| Thư viện | Màn hình khóa |
 | :---: | :---: |
-| ![Thư viện](docs/portal-library-vi.jpg) | ![Màn chào](docs/portal-welcome-vi.jpg) |
+| ![Thư viện](docs/portal-library-vi.jpg) | ![Màn hình khóa](docs/portal-welcome-vi.jpg) |
 
 | Menu app | Cập nhật, thông tin |
 | :---: | :---: |
 | ![Menu app](docs/app-menu-vi.jpg) | ![Cập nhật, thông tin](docs/about-vi.jpg) |
+| **Chọn nơi hiện, trong Thư viện** | **Nút mở khóa** |
+| ![Chọn nơi hiện](docs/app-place-vi.jpg) | ![Nút mở khóa](docs/unlock-button-vi.jpg) |
 
 ### Các kiểu nền
 
-![Chọn ảnh nền](docs/backgrounds-vi.jpg)
+| Cho màn hình chính | Cho màn hình khóa |
+| :---: | :---: |
+| ![Nền màn hình chính](docs/backgrounds-vi.jpg) | ![Nền màn hình khóa](docs/lock-backgrounds-vi.jpg) |
 
 | Hoàng hôn | Núi đêm |
 | :---: | :---: |
@@ -67,7 +73,7 @@ Không cần ADB, không cần máy tính.
 2. Mở file vừa tải và cài. Android có thể hỏi cho phép cài app từ trình duyệt, bạn đồng ý.
 3. Vào **Cài đặt > Ứng dụng > Ứng dụng mặc định > Ứng dụng màn hình chính**, chọn **Portal Launcher**.
 
-Màn chào không cần bật gì thêm, nó tự có khi launcher là màn hình chính.
+Màn hình khóa không cần bật gì thêm, nó tự có khi launcher là màn hình chính.
 
 Muốn quay lại như cũ, chọn lại màn hình chính cũ ở đúng chỗ đó, hoặc gỡ launcher.
 
@@ -94,7 +100,7 @@ Muốn dùng bàn phím cũ, bấm Options trên bàn phím rồi chọn **Dùng
 | X | Mở |
 | Tròn | Quay lại |
 | Tam giác, hoặc Home khi đang ở màn chính | Điều khiển nhanh |
-| Options, hoặc giữ vào app | Menu app: nơi hiện, thông tin, gỡ app |
+| Options, hoặc giữ vào app | Menu app. Ở màn chính: ghim, ẩn, đổi icon, đổi tên, đóng hẳn. Trong Thư viện: chọn nơi hiện |
 | L1 / R1 | Trò chơi / Đa phương tiện |
 | Lên | Thanh trên: điều khiển nhanh, cài đặt, ảnh đại diện, tắt màn hình |
 
@@ -118,6 +124,8 @@ Chạm màn hình cũng dùng được ở mọi chỗ.
 
 - Đã thử trên PlayStation Portal đời đầu, chạy Q-HEN và Android 15.
 - Màu đèn tay cầm chỉ đổi được bằng ô Light Bar của Q-HEN. Điều khiển nhanh hiện màu đang dùng và mở giúp thanh công cụ.
+- **Giờ chơi** tính từ lúc bạn mở app ở đây tới khi quay về hoặc tắt màn hình. Launcher không biết bạn chơi game nào bên trong app Remote Play.
+- **Nền động** tốn pin hơn khi đang ở màn chính. Mặc định là tắt, mở app khác là dừng, bật tiết kiệm pin thì đứng yên.
 - Cần Android 11 trở lên. Nghiêng máy để chọn phím cần Android 12.
 - **Google Play báo thiết bị chưa được chứng nhận?** Đó là do Android trên Portal, không phải do launcher. Xem mục [Play Protect Certification](https://github.com/TheOfficialFloW/Q-HEN#play-protect-certification-gms) trong hướng dẫn Q-HEN.
 

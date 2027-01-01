@@ -43,6 +43,7 @@ public final class Keys extends InputMethodService {
 
   @Override public void onCreate() {
     super.onCreate();
+    Words.load(this);
     kept = getSharedPreferences("keys", 0);
     flip = kept.getInt("flip", 0); size = Math.min(kept.getInt("size", 0), SIZES.length - 1);
     feel = new Feel(this);
@@ -57,10 +58,11 @@ public final class Keys extends InputMethodService {
     boolean text = kind == InputType.TYPE_CLASS_TEXT;
     boolean secret = text && (var == InputType.TYPE_TEXT_VARIATION_PASSWORD || var == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD || var == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD)
         || kind == InputType.TYPE_CLASS_NUMBER && var == InputType.TYPE_NUMBER_VARIATION_PASSWORD;
-    plain = !text || secret || var == InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS || var == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS;
+    plain = !text || secret || var == InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS || var == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS || var == InputType.TYPE_TEXT_VARIATION_URI;
     many = text && (e.inputType & InputType.TYPE_TEXT_FLAG_MULTI_LINE) != 0;
     action = e.imeOptions & EditorInfo.IME_MASK_ACTION; // the Enter key is its own here, so R2 is always what the box is for
     selStart = e.initialSelStart; selEnd = e.initialSelEnd;
+    Words.load(this);
     telex = kept.getBoolean("telex", "vi".equals(Locale.getDefault().getLanguage())); // asked each time: the language may have changed
     raw.setLength(0); menu = false; if (!restarting || shift == 1) shift = 0;
     if (!restarting) { eaten.clear(); both = false; page = ABC; row = kind == InputType.TYPE_CLASS_NUMBER || kind == InputType.TYPE_CLASS_PHONE ? 0 : 2; col = 5; anchor = -1; }
@@ -242,7 +244,7 @@ public final class Keys extends InputMethodService {
   }
 
   private String[] lines() {
-    return new String[] {say("Ngôn ngữ gõ: ", "Typing: ") + (telex ? "Tiếng Việt (Telex)" : "English"),
+    return new String[] {say("Ngôn ngữ gõ: ", "Typing: ") + (telex ? "Tiếng Việt (Telex)" : Words.other() ? "ABC" : "English"),
         say("Cỡ bàn phím: ", "Size: ") + (size == 0 ? say("thường", "normal") : size == 1 ? say("to", "large") : say("rất to", "largest")), say("Tiếng phím: ", "Key sounds: ") + on(feel.sound), say("Rung nhẹ: ", "Vibration: ") + on(feel.touch),
         say("Chiều nghiêng: ", "Tilt: ") + (flip == 0 ? say("thường", "normal") : flip == 1 ? say("đảo ngang", "left/right swapped") : flip == 2 ? say("đảo dọc", "up/down swapped") : say("đảo cả hai", "both swapped")),
         say("Dùng bàn phím khác", "Use another keyboard"), say("Đóng bàn phím", "Close the keyboard")};
@@ -261,7 +263,7 @@ public final class Keys extends InputMethodService {
     board.invalidate();
   }
   private static String on(boolean b) { return b ? say("bật", "on") : say("tắt", "off"); }
-  private static String say(String vi, String en) { return "vi".equals(Locale.getDefault().getLanguage()) ? vi : en; }
+  private static String say(String vi, String en) { return Words.say(vi, en); }
 
   // ---- the controller
 
@@ -375,7 +377,7 @@ public final class Keys extends InputMethodService {
       fill(c, 0, 0, W, 61, 0xFF202127);
       fill(c, 0, 325, W, H, 0xFF26272D);
       fill(c, 233, 325, 579, 380, 0xFF33343B);
-      text(c, telex && !plain ? "Tiếng Việt" : "English", W - 20, 40, 22, light, 0x80FFFFFF, Paint.Align.RIGHT);
+      text(c, telex && !plain ? "Tiếng Việt" : Words.other() ? "ABC" : "English", W - 20, 40, 22, light, 0x80FFFFFF, Paint.Align.RIGHT);
       p.setColor(0xFF14151A); p.setStrokeWidth(1.5f); c.drawLine(0, 380, W, 380, p);
       for (int y = 0; y < rows.size(); y++) for (int x = 0; x < rows.get(y).size(); x++) {
         Key k = rows.get(y).get(x); boolean on = y == row && x == col && !menu;
