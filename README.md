@@ -6,6 +6,8 @@ A light home screen for a PlayStation Portal that runs Android. It is made for t
 
 ![Home screen](docs/portal-home.jpg)
 
+https://github.com/user-attachments/assets/ab583ded-d76b-4554-b680-49fdc44a8c6b
+
 > [!IMPORTANT]
 > This launcher is made for a Portal that already runs Android through **[Q-HEN by Andy Nguyen (TheOfficialFloW)](https://github.com/TheOfficialFloW/Q-HEN)**. It does not unlock the Portal and does not install Android. Do that first, by following the Q-HEN guide.
 
